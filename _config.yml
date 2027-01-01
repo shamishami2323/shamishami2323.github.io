@@ -1,5 +1,7 @@
 # 사이트 기본 설정 (Jekyll + Chirpy)
 theme: jekyll-theme-chirpy
+# 임시 블로그 테마: uma 또는 default (기존 디자인으로 원복)
+blog_theme: uma
 lang: ko-KR
 timezone: Asia/Seoul
 
