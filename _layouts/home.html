@@ -84,24 +84,37 @@ main{min-height:46vh;padding:20px 0 38px}section[data-panel]{padding:0 27px 27px
 @media(prefers-reduced-motion:reduce){.theme-sparks i{animation:none}.nav a,.back,.section-head>a{transition:none}.nav a:hover,.back:hover,.section-head>a:hover{transform:none}}
 </style>
 {% endif %}
+{% if site.hero_image %}
+<style>
+.hero {
+  background-image:linear-gradient(0deg,rgba(0,0,0,.34),transparent 64%),url('{{ site.hero_image | relative_url }}');
+  background-position:center; background-repeat:no-repeat;
+  {% case site.hero_image_fit %}
+  {% when 'cover' %}background-size:100% 100%,cover;
+  {% when 'contain' %}background-size:100% 100%,contain;
+  {% else %}background-size:100% 100%,100% 100%;
+  {% endcase %}
+}
+</style>
+{% endif %}
 {% if page.math %}<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>{% endif %}
 </head>
 <body>
 {% if site.blog_theme == 'uma' %}<div class="theme-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>{% endif %}
-<header class="hero"><div class="wrap hero-inner"><a class="hero-title" href="{{ '/' | relative_url }}?v=20270102-demo">{{ site.title | escape }}</a><p>{{ site.tagline | escape }}</p></div></header>
-<nav class="nav" aria-label="주 메뉴"><div class="nav-inner"><a data-tab="blog" href="{{ '/' | relative_url }}?v=20270102-demo#blog" aria-current="page">블로그</a><a data-tab="projects" href="{{ '/' | relative_url }}?v=20270102-demo#projects">프로젝트</a><a data-tab="about" href="{{ '/' | relative_url }}?v=20270102-demo#about">소개</a></div></nav>
+<header class="hero"><div class="wrap hero-inner"><a class="hero-title" href="{{ '/' | relative_url }}?v=20270102-header">{{ site.title | escape }}</a><p>{{ site.tagline | escape }}</p></div></header>
+<nav class="nav" aria-label="주 메뉴"><div class="nav-inner"><a data-tab="blog" href="{{ '/' | relative_url }}?v=20270102-header#blog" aria-current="page">블로그</a><a data-tab="projects" href="{{ '/' | relative_url }}?v=20270102-header#projects">프로젝트</a><a data-tab="about" href="{{ '/' | relative_url }}?v=20270102-header#about">소개</a></div></nav>
 <main class="wrap">
 {% if page.collection == 'posts' or page.layout == 'post' %}
-<article class="article"><a class="back" href="{{ '/' | relative_url }}?v=20270102-demo#blog">← 글 목록</a><div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.categories.size > 0 %} · {{ page.categories | join: ' / ' | escape }}{% endif %}</div><h1>{{ page.title | escape }}</h1><div class="chips">{% for tag in page.tags %}<span class="chip">#{{ tag | escape }}</span>{% endfor %}</div><hr>{{ content }}</article>
+<article class="article"><a class="back" href="{{ '/' | relative_url }}?v=20270102-header#blog">← 글 목록</a><div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.categories.size > 0 %} · {{ page.categories | join: ' / ' | escape }}{% endif %}</div><h1>{{ page.title | escape }}</h1><div class="chips">{% for tag in page.tags %}<span class="chip">#{{ tag | escape }}</span>{% endfor %}</div><hr>{{ content }}</article>
 {% else %}
 <section id="blog" data-panel><div class="section-head"><h1>블로그 글</h1><input type="search" class="search" id="post-search" placeholder="제목, 카테고리, 태그 검색" aria-label="게시글 검색"></div><div class="stack" id="post-list">
-{% for post in site.posts %}<article class="post-card" data-post><div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.categories.size > 0 %} · {{ post.categories | join: ' / ' | escape }}{% endif %}</div><h2><a href="{{ post.url | relative_url }}?v=20270102-demo">{{ post.title | escape }}</a></h2><p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 | escape }}</p><div class="chips">{% for tag in post.tags %}<span class="chip">#{{ tag | escape }}</span>{% endfor %}</div></article>{% endfor %}
+{% for post in site.posts %}<article class="post-card" data-post><div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.categories.size > 0 %} · {{ post.categories | join: ' / ' | escape }}{% endif %}</div><h2><a href="{{ post.url | relative_url }}?v=20270102-header">{{ post.title | escape }}</a></h2><p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 | escape }}</p><div class="chips">{% for tag in post.tags %}<span class="chip">#{{ tag | escape }}</span>{% endfor %}</div></article>{% endfor %}
 </div><p id="post-empty" class="empty" {% if site.posts.size > 0 %}hidden{% endif %}>게시글이 없습니다.</p></section>
 <section id="projects" data-panel><div class="section-head"><h1>프로젝트</h1><a href="https://github.com/{{ site.github.username }}?tab=repositories">GitHub 저장소 전체 보기 ↗</a></div><p class="repo-status" id="repo-status" role="status">공개 프로젝트를 불러오는 중…</p><div class="repo-grid" id="repo-list"></div><noscript><a href="https://github.com/{{ site.github.username }}?tab=repositories">GitHub에서 공개 프로젝트 보기</a></noscript></section>
 <section id="about" data-panel><div class="section-head"><h1>소개</h1></div><div class="profile"><img src="{{ site.avatar | default: 'https://github.com/shamishami2323.png' }}" alt="프로필 이미지" width="76" height="76"><div class="profile-body"><h2>{{ site.social.name | default: site.title | escape }}</h2>{% assign info = site.tabs | where: 'url', '/about/' | first %}{% if info %}{{ info.content | markdownify }}{% else %}<p>{{ site.description | escape }}</p><p><a href="https://github.com/{{ site.github.username }}">GitHub 프로필 ↗</a></p>{% endif %}</div></div></section>
 {% endif %}
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>© {{ site.time | date: '%Y' }} {{ site.social.name | escape }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>{% unless site.hero_image %}<span>배너 사진: <a href="https://unsplash.com/photos/blue-mountain-ranges-at-dusk-with-a-lone-tree-pbASDZ3HKYc">Michael Xi / Unsplash</a></span>{% endunless %}</div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>© {{ site.time | date: '%Y' }} {{ site.social.name | escape }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/assets/admin.html' | relative_url }}">관리자</a></span>{% unless site.hero_image %}<span>배너 사진: <a href="https://unsplash.com/photos/blue-mountain-ranges-at-dusk-with-a-lone-tree-pbASDZ3HKYc">Michael Xi / Unsplash</a></span>{% endunless %}</div></footer>
 <script>
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(regs=>regs.filter(r=>r.active&&new URL(r.active.scriptURL).pathname==="/sw.min.js").forEach(r=>r.unregister())).catch(()=>{});}
 (()=>{const panels=Array.from(document.querySelectorAll('[data-panel]'));if(!panels.length)return;const tabs=Array.from(document.querySelectorAll('[data-tab]'));let fetched=false;const owner={{ site.github.username | jsonify }};const status=document.getElementById('repo-status'),grid=document.getElementById('repo-list');
