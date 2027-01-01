@@ -57,7 +57,8 @@ cdn:
 avatar: https://github.com/shamishami2323.png
 social_preview_image:
 # 상단 배너: 원하는 사진 경로 또는 HTTPS 이미지 URL (비워두면 기본 산 풍경)
-hero_image:
+hero_image: /assets/header.jpeg
+hero_image_fit: stretch
 toc: true
 actions:
   edit_post:
