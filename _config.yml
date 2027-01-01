@@ -6,10 +6,10 @@ lang: ko-KR
 timezone: Asia/Seoul
 
 # 블로그 이름, 설명, 주소
-title: "Shami Blog"
-tagline: "공부와 일상의 기록"
+title: "샤미다요"
+tagline: "이것저것합니다"
 description: >-
-  공부, 기술 및 관심사를 기록하는 개인 블로그입니다.
+  돈은없는데네이버블로그쓰기싫어서만듬요.
 url: "https://shamishami2323.github.io"
 baseurl: ""
 
