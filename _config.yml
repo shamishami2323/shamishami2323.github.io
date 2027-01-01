@@ -54,6 +54,8 @@ cdn:
 # 프로필 사진은 원하는 이미지 경로로 변경 가능
 avatar: https://github.com/shamishami2323.png
 social_preview_image:
+# 상단 배너: 원하는 사진 경로 또는 HTTPS 이미지 URL (비워두면 기본 산 풍경)
+hero_image:
 toc: true
 actions:
   edit_post:
@@ -85,9 +87,9 @@ assets:
     enabled:
     env:
 pwa:
-  enabled: true
+  enabled: false
   cache:
-    enabled: true
+    enabled: false
     deny_paths:
 paginate: 10
 
